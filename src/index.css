@@ -1,0 +1,74 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Light theme — the neutral tokens every surface reads from. */
+  :root {
+    --color-canvas: 244 247 252; /* page background (soft blue-tinted slate) */
+    --color-surface: 255 255 255; /* cards, sidebar, top bar */
+    --color-surface-2: 238 242 249; /* hover / subtle raised fills */
+    --color-line: 224 230 240; /* borders + dividers */
+    --color-fg: 24 36 61; /* primary text */
+    --color-fg-muted: 92 106 133; /* secondary text */
+    --color-fg-subtle: 148 163 190; /* faint text + icons */
+    --color-glow: 59 110 246; /* brand glow accent */
+    color-scheme: light;
+  }
+
+  /* Dark theme — deep blue-navy surfaces so the whole app stays "blue". */
+  .dark {
+    --color-canvas: 7 12 26; /* near-black navy page background */
+    --color-surface: 15 23 44; /* cards, sidebar, top bar */
+    --color-surface-2: 26 37 64; /* hover / subtle raised fills */
+    --color-line: 39 52 86; /* borders + dividers */
+    --color-fg: 227 233 245; /* primary text */
+    --color-fg-muted: 154 167 194; /* secondary text */
+    --color-fg-subtle: 108 123 155; /* faint text + icons */
+    --color-glow: 96 144 250; /* brand glow accent */
+    color-scheme: dark;
+  }
+
+  /* Scale the whole UI up a little so every rem-based size grows with it. */
+  html {
+    font-size: 17px;
+  }
+
+  body {
+    @apply bg-canvas text-fg antialiased;
+    /* A faint brand aura anchored to the top-right, fixed so it doesn't scroll.
+       Subtle in both themes; ties the neutral chrome back to the blue accent. */
+    background-image: radial-gradient(
+      48rem 48rem at 108% -8%,
+      rgb(var(--color-glow) / 0.1),
+      transparent 60%
+    );
+    background-attachment: fixed;
+  }
+
+  /* Themed scrollbars so the chrome matches the surface in both modes. */
+  * {
+    scrollbar-color: rgb(var(--color-fg-subtle) / 0.4) transparent;
+  }
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    border-radius: 9999px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+    background-color: rgb(var(--color-fg-subtle) / 0.4);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: rgb(var(--color-fg-subtle) / 0.65);
+  }
+
+  /* Selection + focus tuned to the brand blue. */
+  ::selection {
+    background-color: rgb(var(--color-glow) / 0.28);
+  }
+}
